@@ -1,0 +1,167 @@
+using System;
+using System.Collections.Generic;
+
+public class SOLID_Examples
+{
+    // ===================== SRP =====================
+    // Принцип единственной ответственности
+
+    // Хранение данных заказа
+    public class Order
+    {
+        public string ProductName { get; set; }
+        public int Quantity { get; set; }
+        public double Price { get; set; }
+    }
+
+    // Расчет стоимости заказа
+    public class OrderPriceCalculator
+    {
+        public double CalculateTotalPrice(Order order)
+        {
+            return order.Quantity * order.Price * 0.9;
+        }
+    }
+
+    // Обработка платежа
+    public class PaymentProcessor
+    {
+        public void ProcessPayment(string paymentDetails)
+        {
+            Console.WriteLine("Платеж обработан: " + paymentDetails);
+        }
+    }
+
+    // Отправка уведомлений
+    public class NotificationService
+    {
+        public void SendConfirmationEmail(string email)
+        {
+            Console.WriteLine("Подтверждение отправлено на: " + email);
+        }
+    }
+
+    // ===================== OCP =====================
+    // Принцип открытости/закрытости
+
+    public class Employee
+    {
+        public string Name { get; set; }
+        public double BaseSalary { get; set; }
+    }
+
+    public interface ISalaryCalculator
+    {
+        double CalculateSalary(Employee employee);
+    }
+
+    public class PermanentSalaryCalculator : ISalaryCalculator
+    {
+        public double CalculateSalary(Employee employee)
+        {
+            return employee.BaseSalary * 1.2;
+        }
+    }
+
+    public class ContractSalaryCalculator : ISalaryCalculator
+    {
+        public double CalculateSalary(Employee employee)
+        {
+            return employee.BaseSalary * 1.1;
+        }
+    }
+
+    public class InternSalaryCalculator : ISalaryCalculator
+    {
+        public double CalculateSalary(Employee employee)
+        {
+            return employee.BaseSalary * 0.8;
+        }
+    }
+
+    // ===================== ISP =====================
+    // Принцип разделения интерфейса
+
+    public interface IPrinter
+    {
+        void Print(string content);
+    }
+
+    public interface IScanner
+    {
+        void Scan(string content);
+    }
+
+    public interface IFax
+    {
+        void Fax(string content);
+    }
+
+    public class AllInOnePrinter : IPrinter, IScanner, IFax
+    {
+        public void Print(string content)
+        {
+            Console.WriteLine("Печать: " + content);
+        }
+
+        public void Scan(string content)
+        {
+            Console.WriteLine("Сканирование: " + content);
+        }
+
+        public void Fax(string content)
+        {
+            Console.WriteLine("Отправка факса: " + content);
+        }
+    }
+
+    public class BasicPrinter : IPrinter
+    {
+        public void Print(string content)
+        {
+            Console.WriteLine("Печать: " + content);
+        }
+    }
+
+    // ===================== DIP =====================
+    // Принцип инверсии зависимостей
+
+    public interface INotificationSender
+    {
+        void Send(string message);
+    }
+
+    public class EmailSender : INotificationSender
+    {
+        public void Send(string message)
+        {
+            Console.WriteLine("Email отправлен: " + message);
+        }
+    }
+
+    public class SmsSender : INotificationSender
+    {
+        public void Send(string message)
+        {
+            Console.WriteLine("SMS отправлено: " + message);
+        }
+    }
+
+    public class NotificationServiceDIP
+    {
+        private readonly List<INotificationSender> senders;
+
+        public NotificationServiceDIP(List<INotificationSender> senders)
+        {
+            this.senders = senders;
+        }
+
+        public void SendNotification(string message)
+        {
+            foreach (var sender in senders)
+            {
+                sender.Send(message);
+            }
+        }
+    }
+}
